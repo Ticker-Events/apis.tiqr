@@ -119,3 +119,5 @@ Request/response types come from `@types/tiqr` / `types.tiqr`:
 - `TSeatConfigurationResponse`, `TGenreSummary`, `TListResponse<T>`
 
 See [API.md](./API.md#participant--tiqrparticipant) for the full endpoint table.
+
+For organiser/partner integrations (UI session key → JWT, manage tickets & discount coupons), see [ORGANISER.md](./ORGANISER.md).
