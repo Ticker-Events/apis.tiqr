@@ -4,7 +4,8 @@ Buyer/attendee-facing **Events** APIs from `apis.tiqr` (`tiqr.participant.*`), t
 
 Backend prefix: `participant/*`. These APIs are **not** store-scoped (`defaultStoreId` / `forStore()` do not apply).
 
-> Organiser event CRUD is not exposed in `apis.tiqr` today. This document covers the public participant surface only.
+> Organiser event CRUD is not wrapped by the `apis.tiqr` SDK today. This document covers the public participant surface only.
+> For partner integrations (UI session key → JWT, ticket & discount management over raw HTTP), see **[ORGANISER.md](./ORGANISER.md)**.
 
 ---
 
@@ -574,6 +575,7 @@ Wizard DTOs (`TWBasicRequest`, … in `domain/event-wizard`), check-in (`domain/
 
 ## Related docs
 
+- [ORGANISER.md](./ORGANISER.md) — UI session key → JWT, organiser tickets & discount coupons (HTTP)
 - [PARTICIPANT.md](./PARTICIPANT.md) — short recipes
 - [API.md](./API.md#participant--tiqrparticipant) — full SDK endpoint table (all products)
 - [README](../README.md) — install and client setup

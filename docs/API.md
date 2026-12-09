@@ -6,6 +6,8 @@ All methods return `Promise<ApisResult<T>>`.
 
 Store-scoped methods accept an optional `storeId` when `defaultStoreId` is set on the client at creation. Per-call `storeId` always overrides the default. See [README](../README.md#single-store-site-optional). Participant (Events) APIs are not store-scoped.
 
+Organiser / partner Events HTTP (UI session key → JWT, ticket & coupon management) is documented in [ORGANISER.md](./ORGANISER.md) — not wrapped by this SDK yet.
+
 ---
 
 ## Shared
@@ -181,3 +183,17 @@ Flat/group discounts are also embedded on each ticket as `available_discounts`.
 | `bookings.list()` | GET | `participant/booking/` | Yes | `TListResponse<TUserBooking>` |
 | `bookings.search({ phoneNumber })` | GET | `participant/booking/search/?phone_number=` | No | `{ results: TUserBooking[] }` |
 | `bookings.retryPayment(uid)` | POST | `participant/booking/{uid}/retry_payment/` | No | `TBookingCreateResponse` |
+
+---
+
+## Organiser / partner (HTTP only — no SDK yet)
+
+Backend prefix: `organiser/*`. Full agent-ready guide: [ORGANISER.md](./ORGANISER.md).
+
+Session keys are created, downloaded, and revoked **in the TiQR UI** (not documented as HTTP here). Partners exchange the UI-downloaded `session_id` for a JWT, then call tickets/discounts.
+
+| Concern | Method | Path | Auth |
+|---------|--------|------|------|
+| Exchange session → JWT | POST | `organiser/authenticate/session/` | None |
+| Tickets CRUD | * | `organiser/event/{event_id}/ticket/` | Bearer |
+| Discount coupons CRUD | * | `organiser/event/{event_id}/discount_coupon/` | Bearer |

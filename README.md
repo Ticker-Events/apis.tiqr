@@ -135,12 +135,14 @@ const { data: event } = await tiqrClient.participant.events.get(eventId);
 | **Storefront** | `tiqr.storefront` | Shopper-facing: catalog, cart, checkout, orders |
 | **Admin** | `tiqr.admin` | Store owner dashboard: products, orders, scheduling |
 | **Participant** | `tiqr.participant` | Events attendee: event list/detail, tickets, discounts, bookings |
+| **Organiser (HTTP)** | _(not in SDK yet)_ | UI session key → JWT, manage tickets & discount coupons |
 
 See [docs/API.md](./docs/API.md) for the full endpoint reference.
 
 - [Storefront APIs](./docs/STOREFRONT.md)
 - [Admin APIs](./docs/ADMIN.md)
 - [Participant (Events) APIs](./docs/PARTICIPANT.md)
+- [Organiser / partner Events APIs](./docs/ORGANISER.md) — session key (UI), JWT, tickets, coupons
 
 ## Subpath imports
 
